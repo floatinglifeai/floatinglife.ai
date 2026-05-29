@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+  <!-- compact boat for favicon -->
+  <g transform="translate(15, 45)">
+    <path d="M 0 5 Q 35 22, 70 5" stroke="#2a2620" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <path d="M 6 8 Q 35 22, 64 8 Q 56 16, 35 18 Q 14 16, 6 8 Z" fill="#2a2620"/>
+    <ellipse cx="33" cy="-3" rx="3" ry="4" fill="#2a2620"/>
+    <line x1="33" y1="0" x2="33" y2="6" stroke="#2a2620" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

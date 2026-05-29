@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>浮生 · Floating Life</title>
+<meta name="description" content="浮生是一个一个人的工作室。在 AI 让一切变快变响的时代,我们选择做得更少、更慢、更用心。取名自《浮生六记》。">
+
+<meta property="og:title" content="浮生 · Floating Life">
+<meta property="og:description" content="一个一个人的工作室。做得更少、更慢、更用心。">
+<meta property="og:url" content="https://floatinglife.ai/zh/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://floatinglife.ai/social-preview.png">
+<meta property="og:locale" content="zh_CN">
+
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="alternate" hreflang="en" href="https://floatinglife.ai/">
+<link rel="alternate" hreflang="zh" href="https://floatinglife.ai/zh/">
+
+<style>
+  :root {
+    --bg: #faf6ed;
+    --ink: #2a2620;
+    --ink-soft: #3a3530;
+    --muted: #8a7f6f;
+    --accent: #6b8e4e;
+    --warm: #c4956b;
+    --line: #d9d0c1;
+    --max-width: 680px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: "Source Han Serif SC", "Noto Serif CJK SC", "Songti SC", Georgia, serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.85;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  main {
+    max-width: var(--max-width);
+    margin: 0 auto;
+    padding: 100px 32px 80px;
+  }
+
+  .topbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 100px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.12em;
+  }
+  .topbar a {
+    color: var(--muted);
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+  .topbar a:hover { color: var(--ink); }
+  .topbar .right { display: flex; gap: 18px; }
+
+  .hero {
+    text-align: center;
+    margin-bottom: 100px;
+  }
+  .hero-logo {
+    width: 110px;
+    height: 110px;
+    margin: 0 auto 36px;
+  }
+  .hero-name {
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 56px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    color: var(--ink);
+    margin-bottom: 10px;
+  }
+  .hero-cn {
+    font-size: 22px;
+    color: var(--ink);
+    letter-spacing: 18px;
+    padding-left: 18px;
+    margin-bottom: 44px;
+  }
+  .hero-tagline {
+    font-size: 21px;
+    color: var(--ink-soft);
+    max-width: 540px;
+    margin: 0 auto;
+    line-height: 1.7;
+  }
+
+  section { margin-bottom: 76px; }
+  section:last-of-type { margin-bottom: 0; }
+
+  h2 {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 12px;
+    letter-spacing: 0.22em;
+    color: var(--muted);
+    margin-bottom: 24px;
+    font-weight: 600;
+  }
+  p {
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin-bottom: 18px;
+  }
+  p:last-child { margin-bottom: 0; }
+  p strong {
+    color: var(--ink);
+    font-weight: 600;
+  }
+  em { color: var(--ink); font-style: normal; font-weight: 600; }
+
+  .origin {
+    border-left: 2px solid var(--accent);
+    padding: 6px 0 6px 24px;
+    margin: 32px 0;
+    font-size: 17px;
+    color: var(--ink);
+    line-height: 1.75;
+  }
+  .origin .cite {
+    font-size: 13px;
+    color: var(--muted);
+    display: block;
+    margin-top: 12px;
+    letter-spacing: 0.04em;
+  }
+
+  .project {
+    padding: 24px 0;
+    border-bottom: 1px solid var(--line);
+  }
+  .project:last-child { border-bottom: none; }
+  .project-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 24px;
+    margin-bottom: 8px;
+  }
+  .project-name {
+    font-family: Georgia, serif;
+    font-size: 21px;
+    font-weight: 500;
+  }
+  .project-name a {
+    color: var(--ink);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+  }
+  .project-name a:hover { border-bottom-color: var(--accent); }
+  .project-status {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    white-space: nowrap;
+  }
+  .project-desc {
+    font-size: 15px;
+    color: var(--ink-soft);
+    margin-bottom: 8px;
+  }
+  .project-links {
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .project-links a {
+    color: var(--muted);
+    text-decoration: none;
+    margin-right: 16px;
+    border-bottom: 1px solid transparent;
+    transition: all 0.2s;
+  }
+  .project-links a:hover {
+    color: var(--ink);
+    border-bottom-color: var(--ink);
+  }
+
+  .contact {
+    text-align: center;
+    margin-top: 100px;
+    padding-top: 48px;
+    border-top: 1px solid var(--line);
+  }
+  .contact-text {
+    font-size: 17px;
+    color: var(--ink-soft);
+    margin-bottom: 22px;
+  }
+  .email-link {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--ink);
+    color: var(--bg);
+    text-decoration: none;
+    border-radius: 6px;
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 15px;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .email-link:hover {
+    background: var(--accent);
+    transform: translateY(-1px);
+  }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 28px;
+    border-top: 1px solid var(--line);
+    font-family: -apple-system, BlinkMacSystemFont, "Helvetica Neue", "PingFang SC", sans-serif;
+    font-size: 12px;
+    color: var(--muted);
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    main { padding: 60px 24px 60px; }
+    .topbar { margin-bottom: 60px; }
+    .hero { margin-bottom: 70px; }
+    .hero-name { font-size: 42px; }
+    .hero-tagline { font-size: 18px; }
+    .project-row { flex-direction: column; gap: 4px; }
+    .project-name { font-size: 19px; }
+    .contact { margin-top: 60px; }
+    section { margin-bottom: 56px; }
+    p { font-size: 16px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  .skip-link {
+    position: absolute;
+    top: -40px;
+    left: 0;
+    background: var(--ink);
+    color: var(--bg);
+    padding: 8px 16px;
+    text-decoration: none;
+    border-radius: 4px;
+    font-family: sans-serif;
+    font-size: 14px;
+    z-index: 100;
+  }
+  .skip-link:focus { top: 8px; left: 8px; }
+</style>
+</head>
+<body>
+
+<a href="#main-content" class="skip-link">跳到主要内容</a>
+
+<main id="main-content">
+
+  <nav class="topbar" aria-label="主导航">
+    <span>FLOATING LIFE · 浮生</span>
+    <span class="right">
+      <a href="/">English</a>
+      <a href="https://github.com/floatinglifeai">GitHub</a>
+    </span>
+  </nav>
+
+  <header class="hero">
+    <svg class="hero-logo" viewBox="0 0 220 220" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="浮生 标志">
+      <g transform="translate(45, 158)">
+        <path d="M 0 5 Q 30 18, 60 5" stroke="#2a2620" stroke-width="1.5" fill="none" stroke-linecap="round"/>
+        <path d="M 4 6 Q 30 16, 56 6" stroke="#2a2620" stroke-width="0.6" fill="none" opacity="0.5"/>
+        <path d="M 6 8 Q 30 18, 54 8 Q 48 14, 30 15 Q 12 14, 6 8 Z" fill="#2a2620" opacity="0.92"/>
+        <ellipse cx="28" cy="-3" rx="2" ry="2.5" fill="#2a2620"/>
+        <path d="M 28 -1 Q 27 2, 26 5 Q 27 7, 30 7 L 28 2 Z" fill="#2a2620"/>
+        <path d="M 28 -2 Q 38 -8, 50 -10" stroke="#2a2620" stroke-width="0.5" fill="none"/>
+        <line x1="50" y1="-10" x2="52" y2="15" stroke="#2a2620" stroke-width="0.3" opacity="0.6"/>
+      </g>
+      <path d="M 130 168 Q 150 166, 170 168 T 200 168" stroke="#8a7f6f" stroke-width="0.6" fill="none" opacity="0.35"/>
+    </svg>
+    <h1 class="hero-name">Floating Life</h1>
+    <div class="hero-cn">浮生</div>
+    <p class="hero-tagline">一个一个人的工作室。在 AI 让一切都变得更快、更响的时代,我们选择做得更少、更慢、更用心。</p>
+  </header>
+
+  <section>
+    <h2>缘起</h2>
+    <p>
+      工作室的名字取自《<em>浮生六记</em>》——清代乾嘉年间一个名叫沈复的小吏在 1808 年前后写下的回忆录。在经历了债务、流亡、爱妻早逝种种艰难之后,他仍然郑重记录下日常里那些有尊严的小事:案头瓶中的一枝花、月夜泛舟、培育多年的盆景。
+    </p>
+    <div class="origin">
+      把短暂、平凡、漂泊的生命,郑重地、有美感地过下去。
+      <span class="cite">— 工作室的指南针</span>
+    </div>
+  </section>
+
+  <section>
+    <h2>我们怎么做事</h2>
+    <p>
+      这个工作室目前是一个人(将来最多三到五人)。所有具体实现都是和 AI 协作完成的。这是我们公开的选择立场:2026 年,稀缺的已经不是把代码写出来的能力——稀缺的是<strong>判断力、耐心、用心</strong>:决定什么东西值得被做出来。
+    </p>
+    <p>
+      我们使用 AI 的方式,就像古代的文人使用毛笔——它降低了执行的成本,让更多注意力能放在"做什么"和"为谁做"上。
+    </p>
+  </section>
+
+  <section>
+    <h2>我们做什么</h2>
+    <p>
+      小的东西。给具体的人。慢慢做。我们决定接一个项目的标准:
+    </p>
+    <p>
+      它服务于效率经济忽略的需求——被市场冷落的人。它可以被有尊严地、按使用者自己的节奏使用。它是我们自己也愿意每天用、用很多年的东西。它会被持续维护,而不是做完就扔。
+    </p>
+    <p>
+      我们不做:注意力收割型的产品,增长黑客式的社交工具,任何把用户当作"活跃度数据"的东西。
+    </p>
+  </section>
+
+  <section>
+    <h2>当前的工作</h2>
+    <article class="project">
+      <div class="project-row">
+        <h3 class="project-name"><a href="https://roana.app">Roana · 漫行</a></h3>
+        <span class="project-status">设计中</span>
+      </div>
+      <p class="project-desc">
+        为盲人和低视力用户设计的辅助导航系统。端侧计算机视觉 + 骨传导语音 + 腕部触觉震动。
+      </p>
+      <div class="project-links">
+        <a href="https://roana.app">roana.app</a>
+        <a href="https://github.com/floatinglifeai/roana">github</a>
+      </div>
+    </article>
+  </section>
+
+  <div class="contact">
+    <p class="contact-text">
+      如果你有想分享的事情,或者有想让我们看看的东西——给我们写信。我们读每一封。
+    </p>
+    <a class="email-link" href="mailto:hi@floatinglife.ai?subject=%E4%BD%A0%E5%A5%BD&body=%E4%BD%A0%E5%A5%BD%EF%BC%8C%0A%0A">hi@floatinglife.ai →</a>
+  </div>
+
+</main>
+
+<footer>
+  <div>© 2026 Floating Life · 浮生</div>
+</footer>
+
+</body>
+</html>
